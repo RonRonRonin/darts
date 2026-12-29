@@ -100,9 +100,9 @@ h1,h2{font-family:var(--big);line-height:1.05;margin:0}
 #mult [data-m="3"][aria-pressed=true]{background:#3f6b55;color:#fff;border-color:#3f6b55}
 #keys{display:grid;gap:5px}
 #keys button{min-height:50px;font:700 25px/1 var(--big);padding:0;background:var(--key);color:#fff}
-#keys button:nth-child(even){background:var(--sisal);color:#151715}
-#keys.m2 button:nth-child(even){background:#b85f2a;color:#fff}
-#keys.m3 button:nth-child(even){background:#3f6b55;color:#fff}
+#keys button.b{background:var(--sisal);color:#151715}
+#keys.m2 button.b{background:#b85f2a;color:#fff}
+#keys.m3 button.b{background:#3f6b55;color:#fff}
 #keys button:disabled{opacity:.25}
 #keys small{display:block;font:400 13px Barlow,sans-serif;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 4px}
 #pad .two button{background:none;border:2px solid var(--line);font-weight:600}
@@ -134,7 +134,7 @@ clock:{name:'Around the Clock',desc:'Der Reihe nach 1 bis 20 treffen, zum Schlus
 shanghai:{name:'Shanghai',desc:'In Runde 1 zählt nur die 1, in Runde 2 nur die 2 und so weiter. Single, Double und Triple in einer Aufnahme gewinnt sofort. Bei Gleichstand gibt es eine Extrarunde.',opts:[['rounds','Runden',[[7,'7'],[10,'10'],[20,'20']],7],LEGS]},
 killer:{name:'Killer',desc:'Jeder bekommt eine Zahl zugelost. Triff dein eigenes Feld, um Killer zu werden, danach nimmst du den anderen auf ihren Feldern Leben ab.',opts:[['life','Leben',[[3,'3'],[5,'5'],[7,'7']],3],['hit','Es zählt',[['d','Nur Double'],['a','Ganzes Segment']],'d'],LEGS]},
 high:{name:'High Score',desc:'Wer nach allen Runden die meisten Punkte hat, gewinnt. Bei Gleichstand gibt es eine Extrarunde.',opts:[['rounds','Runden',[[5,'5'],[7,'7'],[10,'10'],[15,'15']],7],LEGS]}};
-const CR=[20,19,18,17,16,15,25];
+const CR=[15,16,17,18,19,20,25];
 const lab=d=>!d.n?'0':d.n===25?(d.m===2?'Bull':'25'):['','','D','T'][d.m]+d.n;
 const ALL=[];for(let m=1;m<4;m++)for(let n=1;n<=20;n++)ALL.push({n,m,v:n*m});ALL.push({n:25,m:1,v:25},{n:25,m:2,v:50});
 const isOut=(d,out)=>out==='s'||d.m===2||(out==='m'&&d.m===3);
@@ -263,7 +263,7 @@ function pad(){
  else if(g==='shanghai'){const n=shN(p);ks=(n===25?[1,2]:[1,2,3]).map(m=>({n,m}));cols=ks.length}
  else{ks=st.nums.flatMap((n,i)=>D.p[i].life>0?[{n,m:o.hit==='d'?2:1,s:nm(i)}]:[]);cols=Math.min(4,ks.length)}
  K.className=useM&&mult>1?'m'+mult:'';K.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;
- K.innerHTML=ks.map(d=>`<button data-k="${d.n},${d.m}"${d.n===25&&d.m===3?' disabled':''}>${g==='clock'&&d.n===25?'Bull':lab(d)}${d.s?`<small>${d.s}</small>`:''}</button>`).join('');
+ K.innerHTML=ks.map((d,i)=>`<button class="${(Math.floor(i/cols)+i%cols)%2?'b':''}" data-k="${d.n},${d.m}"${d.n===25&&d.m===3?' disabled':''}>${g==='clock'&&d.n===25?'Bull':lab(d)}${d.s?`<small>${d.s}</small>`:''}</button>`).join('');
 }
 function won(){
  const w=$('won'),x=st.g==='x01',legs=st.o[st.g].legs>1;
